@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-body antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(91, 124, 250, 0.14), transparent),
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: auto, 48px 48px, 48px 48px;
+  }
+
+  ::selection {
+    background: #5B7CFA;
+    color: #0A0B0D;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5B7CFA;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .route-label {
+    @apply font-mono text-xs tracking-wide text-accent;
+  }
+
+  .status-dot {
+    box-shadow: 0 0 0 3px rgba(55, 226, 154, 0.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
